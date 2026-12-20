@@ -12,7 +12,7 @@
 extract_text_per_language <- function(lines) {
 
   text <- splimata::create_structured_text(lines)
-  testthat::expect_true(is.list(text))
+  stopifnot(is.list(text))
 
   # Concatenate the parts for each language
   texts <- list()
@@ -28,7 +28,7 @@ extract_text_per_language <- function(lines) {
       }
     }
     else {
-      testthat::expect_true(is.list(text[[i]]))
+      stopifnot(is.list(text[[i]]))
       for (language_code in language_codes) {
         texts[[language_code]][[i]] <- text[[i]][[language_code]]
       }
@@ -37,10 +37,10 @@ extract_text_per_language <- function(lines) {
 
   # Convert the 1 list per language to characters
   for (language_code in language_codes) {
-    testthat::expect_true(is.list(texts[[language_code]]))
+    stopifnot(is.list(texts[[language_code]]))
     language_text <- unlist(texts[language_code], use.names = FALSE)
     texts[[language_code]] <- language_text
-    testthat::expect_true(is.character(texts[[language_code]]))
+    stopifnot(is.character(texts[[language_code]]))
   }
 
   texts

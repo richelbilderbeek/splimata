@@ -12,7 +12,7 @@ create_structured_text <- function(lines) {
 
   for (i in seq_along(text)) {
     chunk_lines <- text[[i]]
-    testthat::expect_true(is.character(chunk_lines))
+    stopifnot(is.character(chunk_lines))
     text[[i]] <- splimata::create_structured_chunk(chunk_lines)
   }
   text

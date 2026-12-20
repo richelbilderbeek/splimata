@@ -19,7 +19,12 @@ get_unique_language_codes <- function(lines) {
     if ("uk" %in% this_language_codes) {
       language_code <- "en"
     } else {
-      testthat::expect_true("sweden" %in% this_language_codes)
+      if (!"sweden" %in% this_language_codes) {
+        stop(
+          "ERROR: unsupported language emoji '", unique_emoji, "'. ",
+          "Only the Swedish and British flags are supported"
+        )
+      }
       language_code <- "sv"
     }
     language_codes[i] <- language_code

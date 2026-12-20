@@ -25,14 +25,14 @@ create_structured_chunk <- function(chunk_lines) {
   is_header_chunk <- ncol(emoji::emoji_extract_all(chunk_lines, simplify = TRUE)) == 2
   is_tab_chunk <- all(splimata::get_is_tab_line(chunk_lines))
   if (is_header_chunk) {
-    testthat::expect_false(is_tab_chunk)
+    stopifnot(!is_tab_chunk)
     return(splimata::create_structured_header_chunk(chunk_lines))
   } else if (is_tab_chunk) {
-    testthat::expect_false(is_header_chunk)
+    stopifnot(!is_header_chunk)
     return(splimata::create_structured_tab_chunk(chunk_lines))
   } else {
-    testthat::expect_false(is_tab_chunk)
-    testthat::expect_false(is_header_chunk)
+    stopifnot(!is_tab_chunk)
+    stopifnot(!is_header_chunk)
     return(chunk_lines)
   }
 }

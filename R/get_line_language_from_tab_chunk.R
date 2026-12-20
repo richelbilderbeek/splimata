@@ -16,8 +16,8 @@ get_line_language_from_tab_chunk <- function(chunk_lines) {
 
   is_header_chunk <- ncol(emoji::emoji_extract_all(chunk_lines, simplify = TRUE)) == 2
   is_tab_chunk <- all(splimata::get_is_tab_line(chunk_lines))
-  testthat::expect_false(is_header_chunk)
-  testthat::expect_true(is_tab_chunk)
+  stopifnot(!is_header_chunk)
+  stopifnot(is_tab_chunk)
 
   line_language <- rep(NA, length(chunk_lines))
   current_language <- NA
@@ -28,7 +28,12 @@ get_line_language_from_tab_chunk <- function(chunk_lines) {
       if ("sweden" %in% these_languages) {
         current_language <- "sv"
       } else {
-        testthat::expect_true("gb" %in% these_languages)
+        if (!"gb" %in% these_languages) {
+          stop(
+            "ERROR: unsupported language emoji in line '", chunk_line, "'. ",
+            "Only the Swedish and British flags are supported"
+          )
+        }
         current_language <- "en"
       }
     }

@@ -22,8 +22,8 @@ create_structured_header_chunk <- function(chunk_lines) {
 
   is_header_chunk <- ncol(emoji::emoji_extract_all(chunk_lines, simplify = TRUE)) == 2
   is_tab_chunk <- all(splimata::get_is_tab_line(chunk_lines))
-  testthat::expect_true(is_header_chunk)
-  testthat::expect_false(is_tab_chunk)
+  stopifnot(is_header_chunk)
+  stopifnot(!is_tab_chunk)
 
   header <- list()
   language_codes <- splimata::get_unique_language_codes(chunk_lines)

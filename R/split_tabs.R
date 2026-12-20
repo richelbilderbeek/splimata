@@ -17,7 +17,6 @@ split_tabs <- function(input_file_name, output_file_prefix) {
     )
   }
 
-  testthat::expect_true(splimata::count_n_unique_emojis(lines) > 1)
   texts <- splimata::extract_text_per_language(lines)
 
   output_filenames <- rep(NA, length(texts))
